@@ -1,10 +1,16 @@
 import type { Express } from "express";
 import { db } from "../db";
-import { listings, users, categories, premiumPayments } from "@db/schema";
+import { listings, users, categories, premiumPayments, type User } from "@db/schema";
 import { eq } from "drizzle-orm";
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcryptjs";
+
+declare global {
+  namespace Express {
+    interface User extends User {}
+  }
+}
 
 export function registerRoutes(app: Express) {
   // Auth routes
